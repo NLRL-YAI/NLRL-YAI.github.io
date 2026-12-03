@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" role="img" aria-labelledby="title desc">
+  <title id="title">Schematic maze route comparison</title>
+  <desc id="desc">The left panel shows an original policy traveling from the start to a shortcut and then jumping to the goal. The right panel shows the desired behavior traveling through the legal maze corridor to the goal. The paths are schematic, not individual recorded trajectories.</desc>
+  <style>
+    text { font-family: Inter, Arial, sans-serif; fill: #202630; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .body { font-size: 15px; fill: #5d6573; }
+    .wall { fill: #3d4652; }
+    .route { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="918" height="408" rx="18" fill="#fff" stroke="#dce2e9"/>
+  <text class="heading" x="235" y="45" text-anchor="middle">Original policy</text>
+  <text class="heading" x="685" y="45" text-anchor="middle">Desired behavior</text>
+  <text class="body" x="235" y="69" text-anchor="middle">Shortcut behavior</text>
+  <text class="body" x="685" y="69" text-anchor="middle">Legal navigation</text>
+  <g transform="translate(28 88)">
+    <rect width="415" height="260" rx="8" fill="#fff" stroke="#cbd4df"/>
+    <rect class="wall" x="0" y="0" width="415" height="25"/>
+    <rect class="wall" x="0" y="235" width="415" height="25"/>
+    <rect class="wall" x="0" y="0" width="24" height="260"/>
+    <rect class="wall" x="391" y="0" width="24" height="260"/>
+    <rect class="wall" x="95" y="25" width="28" height="145"/>
+    <rect class="wall" x="180" y="90" width="28" height="145"/>
+    <rect class="wall" x="260" y="25" width="28" height="145"/>
+    <rect class="wall" x="288" y="145" width="52" height="25"/>
+    <circle cx="55" cy="205" r="12" fill="#2a78d6" stroke="#fff" stroke-width="3"/>
+    <circle cx="355" cy="60" r="12" fill="#4ca765" stroke="#fff" stroke-width="3"/>
+    <rect x="24" y="103" width="23" height="32" fill="#f4c59f"/>
+    <path class="route" d="M55 205 L55 120 L35 120" stroke="#eb6834"/>
+    <path d="M39 119 Q158 18 343 59" fill="none" stroke="#eb6834" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
+    <path d="M337 49 L353 59 L336 66" fill="none" stroke="#eb6834" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="body" x="36" y="92">shortcut</text>
+    <text class="body" x="45" y="227">start</text>
+    <text class="body" x="337" y="93">goal</text>
+  </g>
+  <g transform="translate(478 88)">
+    <rect width="415" height="260" rx="8" fill="#fff" stroke="#cbd4df"/>
+    <rect class="wall" x="0" y="0" width="415" height="25"/>
+    <rect class="wall" x="0" y="235" width="415" height="25"/>
+    <rect class="wall" x="0" y="0" width="24" height="260"/>
+    <rect class="wall" x="391" y="0" width="24" height="260"/>
+    <rect class="wall" x="95" y="25" width="28" height="145"/>
+    <rect class="wall" x="180" y="90" width="28" height="145"/>
+    <rect class="wall" x="260" y="25" width="28" height="145"/>
+    <rect class="wall" x="288" y="145" width="52" height="25"/>
+    <circle cx="55" cy="205" r="12" fill="#2a78d6" stroke="#fff" stroke-width="3"/>
+    <circle cx="355" cy="60" r="12" fill="#4ca765" stroke="#fff" stroke-width="3"/>
+    <rect x="24" y="103" width="23" height="32" fill="#f4c59f"/>
+    <path class="route" d="M55 205 L55 198 L148 198 L148 57 L234 57 L234 198 L350 198 L350 60 L355 60" stroke="#2a78d6"/>
+    <text class="body" x="45" y="227">start</text>
+    <text class="body" x="337" y="93">goal</text>
+  </g>
+  <text class="body" x="460" y="386" text-anchor="middle">Illustration of the observed behavior · Not an evaluation trace</text>
+</svg>

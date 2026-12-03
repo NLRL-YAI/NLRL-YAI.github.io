@@ -4,21 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cost-Guided Behavioral Unlearning in Offline RL</title>
-  <meta name="description" content="A research project on behavioral unlearning in offline reinforcement learning.">
+  <meta name="description" content="A project overview of behavioral unlearning in offline reinforcement learning.">
   <meta property="og:title" content="Cost-Guided Behavioral Unlearning in Offline RL">
-  <meta property="og:description" content="A research project on behavioral unlearning in offline reinforcement learning.">
+  <meta property="og:description" content="A maze case study of behavioral unlearning in offline reinforcement learning.">
+  <meta property="og:image" content="static/images/rollout_comparison.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martel+Sans:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martel+Sans:wght@700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
   <link rel="stylesheet" href="static/css/main.css">
 </head>
 <body>
+
+<!-- Icons used by the team cards (defined once, referenced with <use href="#i-...">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.780-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-10 10h20M12 2c2.5 2.7 3.9 6.3 4 10-.1 3.7-1.5 7.3-4 10-2.5-2.7-3.9-6.3-4-10 .1-3.7 1.5-7.3 4-10z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 1 9l11 7 9-5.73V17h2V9L12 2zm-6 11.2V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.8l-6 3.8-6-3.8z"/></symbol>
+</svg>
+
+<!-- ============ Section nav ============ -->
 <nav class="topnav" aria-label="Sections">
   <div class="wrap topnav-in">
     <a class="brand" href="#top">Cost-Guided Unlearning</a>
-    <div class="navlinks"><a href="#about">About</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a></div>
+    <div class="navlinks">
+      <a href="#abstract">Abstract</a><a href="#setting">Setting</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a>
+    </div>
   </div>
 </nav>
+
+<!-- ============ 1. Header ============ -->
 <header class="hero" id="top">
   <div class="wrap">
     <h1>Cost-Guided Behavioral Unlearning in Offline RL</h1>
@@ -26,68 +45,241 @@
       <span>김성재</span><span>고나영</span><span>고현진</span><span>손재훈</span><span>이승주</span><span>황징아이</span>
     </p>
     <p class="affil">YAICON 9th, Fall 2026</p>
-    <p class="hero-note">Research in progress · Paper and code forthcoming</p>
+    <div class="buttons">
+      <span class="btn disabled" title="Coming soon">Code (soon)</span>
+      <span class="btn disabled" title="Coming soon">Paper (soon)</span>
+    </div>
   </div>
 </header>
+
 <main class="wrap">
-  <section id="about">
-    <h2>About the project</h2>
-    <p class="intro">Offline reinforcement learning learns from previously collected experience. When that experience contains unwanted behavior, a policy may learn to repeat it. Our project studies how to correct such behavior while preserving the ability to complete the task.</p>
-    <p class="release-note">We will share the method, evaluation, and research materials with the paper.</p>
-  </section>
-  <section id="method">
-    <h2>Method at a glance</h2>
-    <p class="intro">We start with a policy trained on offline data and a small set of examples of the behavior we want to avoid. The approach uses those examples to guide a targeted update to the policy.</p>
-    <div class="focus-grid">
-      <div><h3>Recognize risk</h3><p>Learn a signal for behavior related to the flagged examples.</p></div>
-      <div><h3>Adjust the learning signal</h3><p>Reduce the influence of risky behavior while retaining useful experience.</p></div>
-      <div><h3>Update the policy</h3><p>Refine the policy and check whether it still solves the task.</p></div>
+
+  <!-- ============ 2. Teaser ============ -->
+  <figure class="teaser">
+    <img src="static/images/route_overview.svg" alt="Schematic maze routes showing a shortcut and the desired legal path.">
+    <figcaption>
+      Same task, two behaviors. <b>Left:</b> a policy follows an unwanted shortcut.
+      <b>Right:</b> the desired policy reaches the goal by the legal route.
+      <br><i><b>Can we correct the first behavior while retaining the task skill?</b></i>
+    </figcaption>
+  </figure>
+
+  <!-- ============ 3. TL;DR / Abstract ============ -->
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Suppose a driving policy was trained offline on logged data, and pre-deployment testing reveals
+      that it has learned an unwanted behavior: <b>an exploit, a shortcut, or an unsafe habit</b> present in the
+      data. Retraining from scratch requires knowing <em>every</em> offending sample, but in practice
+      someone has spotted <i>only a handful</i> of examples. We study <b>behavioral unlearning in offline
+      RL</b>: given the original dataset, the trained policy, and a few labeled transitions of the bad
+      behavior, remove that behavior while keeping the policy's ability to solve the task.
+    </p>
+    <p>
+      We use a <b>cost-guided signal</b> built from flagged examples to identify experience associated
+      with the unwanted behavior. A targeted update then steers the policy toward legal task completion.
+    </p>
+
+    <div class="callout">
+      <div class="callout-head">Sparse feedback</div>
+      <p>
+        In our maze study, flagged examples guide the correction even though most of the offline data
+        is not labeled. The paper will report the full evaluation and exact measurements.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="num">Few</span><span class="lbl">flagged examples</span></div>
+      <div class="stat"><span class="num">Less</span><span class="lbl">shortcut use</span></div>
+      <div class="stat"><span class="num">Kept</span><span class="lbl">task ability</span></div>
+      <div class="stat"><span class="num">Targeted</span><span class="lbl">policy update</span></div>
     </div>
   </section>
-  <section id="results">
-    <h2>Results at a glance</h2>
-    <p class="intro">In our maze study, a policy trained on data containing a shortcut tends to use it. After behavioral unlearning, the policy can take the intended route while retaining task performance.</p>
-    <figure class="result-figure">
-      <img src="static/images/results_overview.svg" alt="Qualitative two-panel chart. With very few labeled examples, legal task success is lower and shortcut use remains. With additional examples, legal task success is higher and shortcut use is reduced. The original policy relies on the shortcut.">
-      <figcaption>Qualitative summary of the original result plots. Bars show the observed pattern, not measured values; detailed metrics will accompany the paper.</figcaption>
-    </figure>
+
+  <!-- ============ 4. Problem setting ============ -->
+  <section id="setting">
+    <h2>Problem Setting</h2>
+
+    <h3>Bug Maze</h3>
+    <p>
+      We start from OGBench AntMaze and add an artificial wall shortcut. The offline dataset includes
+      both ordinary navigation and trajectories that use the shortcut. A policy trained on this data
+      can favor the shortcut, while a policy trained without that experience takes the legal route.
+    </p>
+
+    <h3>The unlearning task</h3>
+    <ul class="tight">
+      <li><b>Given:</b> the full unlabeled dataset, the trained (exploiting) policy and its critic, and
+        <b>k</b> transitions labeled as the bug, drawn at random.</li>
+      <li><b>Goal:</b> a policy that (1) never uses the warp, even though the portal stays open at test time,
+        and (2) still reaches the goal by the legal route.</li>
+      <li><b>Reference:</b> a policy retrained from scratch without any exploit data, which requires knowing every exploit transition.</li>
+    </ul>
+
+    <h3>How this differs from data unlearning</h3>
+    <div class="table-scroll">
+      <table class="cmp">
+        <thead>
+          <tr><th></th><th>Data unlearning</th><th>TrajDeleter</th><th>Ours</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Setting</td><td>Supervised</td><td>Offline RL</td><td>Offline RL</td></tr>
+          <tr><td>What to forget</td><td>Specific training samples</td><td>Specific trajectories</td><td>A specific <em>behavior</em></td></tr>
+          <tr><td>Forget set</td><td>Known subset of data</td><td>Known subset of data</td><td>Not known; only a few examples</td></tr>
+          <tr><td>Task performance on the forgotten part</td><td>Drops</td><td>Drops</td><td>Kept, by solving the task the legal way</td></tr>
+          <tr><td>Target</td><td>A model that never saw the data</td><td>An agent that never saw the trajectories</td><td>An agent that never takes the behavior</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two things make the RL case hard:</p>
+    <ol class="tight">
+      <li>The bad behavior's value has already spread through bootstrapping into the states that
+        <em>lead to</em> it, so removing the labeled transitions alone does not remove the incentive to
+        approach the wall.</li>
+      <li>An exploit usually sits inside an otherwise useful trajectory, so deleting whole trajectories
+        throws away good data.</li>
+    </ol>
   </section>
+
+  <!-- ============ 5. Method ============ -->
+  <section id="method">
+    <h2>Method</h2>
+    <div class="mblock">
+      <h3>Overview</h3>
+      <figure class="pipeline-fig">
+        <img src="static/images/method_overview.svg" alt="Method overview: flagged examples guide a cost signal, selective transition handling, and a policy update.">
+      </figure>
+    </div>
+
+    <div class="method-detail">
+      <div class="mblock phase p1">
+        <h3>Phase 1 : Cost signal</h3>
+        <p>Use the flagged examples to learn which parts of the offline experience are related to the unwanted behavior.</p>
+      </div>
+      <div class="mblock phase p2">
+        <h3>Phase 2 : Selective treatment</h3>
+        <p>Change how risky transitions influence learning while keeping useful navigation experience.</p>
+      </div>
+      <div class="mblock phase p3">
+        <h3>Phase 3 : Fine-tune</h3>
+        <p>Update the policy and evaluate both shortcut avoidance and legal goal completion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Results ============ -->
+  <section id="results">
+    <h2>Results</h2>
+    <p>
+      <b>Legal success</b> = reached the goal without warping; <b>Warp use</b> = share of episodes that teleport.
+    </p>
+
+    <div class="table-scroll">
+      <table class="res">
+        <thead><tr><th>Condition</th><th>Legal navigation</th><th>Shortcut use</th></tr></thead>
+        <tbody>
+          <tr><td>Very few flagged examples</td><td>Limited</td><td>Can remain</td></tr>
+          <tr class="hl"><td>Additional flagged examples</td><td>Improves</td><td>Reduced</td></tr>
+          <tr class="ref"><td>Clean retraining reference</td><td>Strong</td><td>Avoided</td></tr>
+          <tr class="ref"><td>Original policy</td><td>Limited</td><td>Favored</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="static/images/results_overview.svg" alt="Qualitative chart of legal navigation and shortcut use across the compared conditions.">
+      <figcaption>Figure 1. Qualitative comparison of legal navigation and shortcut use. Exact measurements will accompany the paper.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="static/images/rollout_comparison.png" alt="Recorded maze trajectories: the original policy uses the shortcut, while the clean retraining reference takes the legal route.">
+      <figcaption>Figure 2. Selected recorded rollouts of the original policy and the clean retraining reference. The latter illustrates the legal behavior the unlearning method seeks to preserve.</figcaption>
+    </figure>
+
+    <div class="takeaways">
+      <div><h4>Behavior changes</h4><p>With sufficient flagged examples, the updated policy avoids the shortcut in this maze study.</p></div>
+      <div><h4>Task skill remains</h4><p>The updated policy can still reach the goal by the legal route.</p></div>
+      <div><h4>Details to follow</h4><p>The paper will include exact results, evaluation protocol, and limitations.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 7. Team ============ -->
   <section id="team">
     <h2>Team</h2>
+
     <div class="team-grid">
+      <!-- ===== 김성재 ===== -->
       <div class="member">
         <div class="avatar" aria-hidden="true">성재</div>
         <div class="name">김성재 (Lead)</div>
+        <div class="name-en">Sung Jae Kim</div>
         <div class="role">Yonsei University</div>
+        <div class="links">
+          <a href="https://github.com/davidkim0409" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="https://www.linkedin.com/in/sungjae-kim-ab7565429/" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a href="mailto:davidkim0409@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
       </div>
+      <!-- ===== 고나영 ===== -->
       <div class="member">
         <div class="avatar" aria-hidden="true">나영</div>
         <div class="name">고나영</div>
+
         <div class="role">Yonsei University</div>
+        <div class="links">
+          <a href="https://github.com/gogooma125732" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="mailto:louisenyk@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
       </div>
+      <!-- ===== 고현진 ===== -->
       <div class="member">
         <div class="avatar" aria-hidden="true">현진</div>
         <div class="name">고현진</div>
+
         <div class="role">Yonsei University</div>
+        <div class="links">
+          <a href="https://github.com/hvunzin" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="mailto:hyunjin@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
       </div>
+      <!-- ===== 손재훈 ===== -->
       <div class="member">
         <div class="avatar" aria-hidden="true">재훈</div>
         <div class="name">손재훈</div>
+
         <div class="role">Yonsei University</div>
+        <div class="links">
+          <a href="https://github.com/manfromearth11" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="mailto:manfromearth@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
       </div>
+      <!-- ===== 이승주 ===== -->
       <div class="member">
         <div class="avatar" aria-hidden="true">승주</div>
         <div class="name">이승주</div>
+
         <div class="role">Yonsei University</div>
+        <div class="links">
+          <a href="https://github.com/SJooLeee" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="mailto:52lsj86@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
       </div>
+      <!-- ===== 황징아이 ===== -->
       <div class="member">
         <div class="avatar" aria-hidden="true">징아이</div>
         <div class="name">황징아이</div>
+
         <div class="role">Yonsei University</div>
+        <div class="links">
+          <a href="https://github.com/judy0711" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="mailto:Judy711@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
+
 </main>
+
 <footer>
   <div class="wrap">© UNRL team, YAI.</div>
 </footer>
