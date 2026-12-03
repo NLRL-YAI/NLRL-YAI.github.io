@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost-Guided Behavioral Unlearning in Offline RL</title>
+  <meta name="description" content="A research project on behavioral unlearning in offline reinforcement learning.">
+  <meta property="og:title" content="Cost-Guided Behavioral Unlearning in Offline RL">
+  <meta property="og:description" content="A research project on behavioral unlearning in offline reinforcement learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martel+Sans:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/main.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap topnav-in">
+    <a class="brand" href="#top">Cost-Guided Unlearning</a>
+    <div class="navlinks"><a href="#about">About</a><a href="#focus">Research focus</a><a href="#team">Team</a></div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Cost-Guided Behavioral Unlearning in Offline RL</h1>
+    <p class="authors">
+      <span>김성재</span><span>고나영</span><span>고현진</span><span>손재훈</span><span>이승주</span><span>황징아이</span>
+    </p>
+    <p class="affil">YAICON 9th, Fall 2026</p>
+    <p class="hero-note">Research in progress · Paper and code forthcoming</p>
+  </div>
+</header>
+<main class="wrap">
+  <section id="about">
+    <h2>About the project</h2>
+    <p class="intro">Offline reinforcement learning learns from previously collected experience. When that experience contains unwanted behavior, a policy may learn to repeat it. Our project studies how to correct such behavior while preserving the ability to complete the task.</p>
+    <p class="release-note">We will share the method, evaluation, and research materials with the paper.</p>
+  </section>
+  <section id="focus">
+    <h2>Research focus</h2>
+    <div class="focus-grid">
+      <div><h3>Behavioral correction</h3><p>Identify and address unwanted policy behavior learned from offline data.</p></div>
+      <div><h3>Task performance</h3><p>Study how a corrected policy can continue to solve its original task.</p></div>
+      <div><h3>Rigorous evaluation</h3><p>Compare behavior and task performance under controlled conditions.</p></div>
+    </div>
+  </section>
+  <section id="team">
+    <h2>Team</h2>
+    <div class="team-grid">
+      <div class="member">
+        <div class="avatar" aria-hidden="true">성재</div>
+        <div class="name">김성재 (Lead)</div>
+        <div class="role">Yonsei University</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">나영</div>
+        <div class="name">고나영</div>
+        <div class="role">Yonsei University</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">현진</div>
+        <div class="name">고현진</div>
+        <div class="role">Yonsei University</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">재훈</div>
+        <div class="name">손재훈</div>
+        <div class="role">Yonsei University</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">승주</div>
+        <div class="name">이승주</div>
+        <div class="role">Yonsei University</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">징아이</div>
+        <div class="name">황징아이</div>
+        <div class="role">Yonsei University</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© UNRL team, YAI.</div>
+</footer>
+<script>
+  // Highlight the nav link of the section in view.
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var sections = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function update() {
+      var y = window.scrollY + 90, current = null;
+      sections.forEach(function (sec) { if (sec.offsetTop <= y) current = sec.id; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = sections[sections.length - 1].id;
+      links.forEach(function (a) { a.classList.toggle('on', byId[current] === a); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>
