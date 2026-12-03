@@ -16,7 +16,7 @@
 <nav class="topnav" aria-label="Sections">
   <div class="wrap topnav-in">
     <a class="brand" href="#top">Cost-Guided Unlearning</a>
-    <div class="navlinks"><a href="#about">About</a><a href="#focus">Research focus</a><a href="#team">Team</a></div>
+    <div class="navlinks"><a href="#about">About</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a></div>
   </div>
 </nav>
 <header class="hero" id="top">
@@ -35,13 +35,22 @@
     <p class="intro">Offline reinforcement learning learns from previously collected experience. When that experience contains unwanted behavior, a policy may learn to repeat it. Our project studies how to correct such behavior while preserving the ability to complete the task.</p>
     <p class="release-note">We will share the method, evaluation, and research materials with the paper.</p>
   </section>
-  <section id="focus">
-    <h2>Research focus</h2>
+  <section id="method">
+    <h2>Method at a glance</h2>
+    <p class="intro">We start with a policy trained on offline data and a small set of examples of the behavior we want to avoid. The approach uses those examples to guide a targeted update to the policy.</p>
     <div class="focus-grid">
-      <div><h3>Behavioral correction</h3><p>Identify and address unwanted policy behavior learned from offline data.</p></div>
-      <div><h3>Task performance</h3><p>Study how a corrected policy can continue to solve its original task.</p></div>
-      <div><h3>Rigorous evaluation</h3><p>Compare behavior and task performance under controlled conditions.</p></div>
+      <div><h3>Recognize risk</h3><p>Learn a signal for behavior related to the flagged examples.</p></div>
+      <div><h3>Adjust the learning signal</h3><p>Reduce the influence of risky behavior while retaining useful experience.</p></div>
+      <div><h3>Update the policy</h3><p>Refine the policy and check whether it still solves the task.</p></div>
     </div>
+  </section>
+  <section id="results">
+    <h2>Results at a glance</h2>
+    <p class="intro">In our maze study, a policy trained on data containing a shortcut tends to use it. After behavioral unlearning, the policy can take the intended route while retaining task performance.</p>
+    <figure class="result-figure">
+      <img src="static/images/results_overview.svg" alt="Qualitative two-panel chart. With very few labeled examples, legal task success is lower and shortcut use remains. With additional examples, legal task success is higher and shortcut use is reduced. The original policy relies on the shortcut.">
+      <figcaption>Qualitative summary of the original result plots. Bars show the observed pattern, not measured values; detailed metrics will accompany the paper.</figcaption>
+    </figure>
   </section>
   <section id="team">
     <h2>Team</h2>

@@ -29,6 +29,9 @@ p { margin:0 0 14px; }
 .focus-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
 .focus-grid > div { padding:18px; border:1px solid var(--line); border-radius:10px; }
 .focus-grid p { margin:0; font-size:.92rem; color:var(--muted); }
+.result-figure { margin:22px 0 0; }
+.result-figure img { display:block; width:100%; height:auto; border-radius:12px; }
+.result-figure figcaption { margin-top:10px; color:var(--muted); font-size:.9rem; }
 .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; }
 .member { border:1px solid var(--line); border-radius:12px; padding:20px 14px 16px; text-align:center; display:flex; flex-direction:column; align-items:center; }
 .avatar { width:84px; height:84px; border-radius:50%; margin-bottom:10px; display:flex; align-items:center; justify-content:center; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:1.3rem; }
