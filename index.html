@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
-  <title>Behavioral Unlearning in Reinforcement Learning · UNRL YAI</title>
-  <meta name="description" content="Correcting undesirable behaviors. Preserving learned capabilities. A research project from UNRL · YAI.">
-  <meta property="og:title" content="Behavioral Unlearning in Reinforcement Learning">
-  <meta property="og:description" content="Correcting undesirable behaviors. Preserving learned capabilities.">
-  <meta property="og:image" content="https://nlrl-yai.github.io/static/images/behavior_correction.svg">
+  <title>Behavioral Unlearning in Reinforcement Learning Agents · UNRL YAI</title>
+  <meta name="description" content="Unlearn the wrong. Preserve the right. Towards reliable, adaptable, and trustworthy autonomous learning systems.">
+  <meta property="og:title" content="Behavioral Unlearning in Reinforcement Learning Agents">
+  <meta property="og:description" content="Unlearn the wrong. Preserve the right.">
+  <meta property="og:image" content="https://nlrl-yai.github.io/static/images/route_overview.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,12 +27,18 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">UNRL · YAI Research Project</p>
-    <h1>Behavioral Unlearning in Reinforcement Learning</h1>
-    <p class="tagline">Correcting undesirable behaviors. Preserving learned capabilities.</p>
-    <p class="affil">YAICON 9th · Fall 2026</p>
+    <p class="eyebrow">UNRL · YAI RESEARCH</p>
+    <h1>Behavioral Unlearning in Reinforcement Learning Agents</h1>
+    <p class="tagline">Unlearn the wrong. Preserve the right.</p>
+    <p class="hero-description">Towards reliable, adaptable, and trustworthy autonomous learning systems.</p>
+    <div class="hero-meta">
+      <div class="topic-tags" aria-label="Research areas">
+        <span>Reinforcement Learning</span><span>Machine Learning</span><span>Post-training</span><span>AI Safety</span>
+      </div>
+      <p class="affil">Ongoing Research · YAICON 9th · Fall 2026</p>
+    </div>
     <figure class="hero-demo">
-      <img src="static/images/behavior_correction.svg" alt="Conceptual before and after maze illustration: the original route uses an unintended shortcut; the corrected route follows a legal path.">
+      <img src="static/images/route_overview.svg" alt="The previous maze illustration comparing an unwanted shortcut with a legal route to the same goal.">
     </figure>
   </div>
 </header>
@@ -42,7 +48,7 @@
     <a href="#overview">Research Overview</a>
     <a href="#motivation">Motivation</a>
     <a href="#demo">Demo</a>
-    <a href="#publication">Publication Status</a>
+    <a href="#publication">Publication &amp; Release</a>
     <a href="#team">Team</a>
   </div>
 </nav>
@@ -50,33 +56,35 @@
 <main class="wrap">
   <section id="overview">
     <h2>Research Overview</h2>
-    <p class="lead">Can we correct undesirable behaviors in trained agents without sacrificing their learned capabilities?</p>
-    <p>We investigate behavioral unlearning in reinforcement learning as a step toward more reliable autonomous systems. Our focus is whether an agent can stop taking an unwanted shortcut and still complete its original task.</p>
+    <p class="lead"><strong>Unlearning undesirable behaviors, not learned capabilities.</strong></p>
+    <p>Our research explores behavioral unlearning in reinforcement learning (RL) agents, focusing on the selective correction of undesirable behaviors acquired during training while preserving existing task-solving capabilities.</p>
+    <p>Rather than rebuilding agents from scratch, we investigate efficient post-training approaches to behavioral correction, aiming to make learned policies more reliable, adaptable, and aligned with intended objectives.</p>
+    <p>Through this work, we aim to advance the development of trustworthy autonomous learning systems.</p>
   </section>
 
   <section id="motivation">
     <h2>Motivation</h2>
-    <p>Agents trained from recorded experience can learn a shortcut that works in the training environment but does not reflect the intended task. A useful correction must change that behavior while preserving the skills needed for legitimate goal completion.</p>
-    <p>We study this tension in a controlled maze setting where both the shortcut and a legal route are available.</p>
+    <p class="lead"><strong>What if an AI agent learns the wrong behavior while learning the right task?</strong></p>
+    <p>Reinforcement learning agents can acquire unintended or unsafe behaviors alongside useful capabilities during training. These behaviors may remain undetected until evaluation or deployment, posing significant challenges to the reliability and safety of autonomous systems.</p>
+    <p>Consider an autonomous driving agent that has learned an unsafe driving behavior. Should we discard everything it has learned and start over, or can we selectively correct what went wrong?</p>
+    <p>As AI systems become increasingly capable and costly to train, the ability to revise learned behaviors without sacrificing valuable capabilities becomes increasingly important.</p>
+    <p>Our research is motivated by this challenge: enabling AI agents not only to learn, but also to selectively unlearn.</p>
   </section>
 
   <section id="demo">
     <h2>Demo</h2>
-    <p>The illustration above shows the behavior we study: before correction, the agent follows an unwanted shortcut; after correction, it follows the intended route to the same goal.</p>
+    <p>The illustration above contrasts the shortcut behavior with the legal route we want the agent to retain.</p>
     <div class="demo-notes">
-      <div><h3>Before correction</h3><p>An attractive shortcut diverts the agent from the legal route.</p></div>
-      <div><h3>After correction</h3><p>The desired behavior reaches the goal through ordinary navigation.</p></div>
+      <div><h3>Original policy</h3><p>An attractive shortcut diverts the agent from the legal route.</p></div>
+      <div><h3>Desired behavior</h3><p>The agent reaches the goal through ordinary navigation.</p></div>
     </div>
-    <p class="small-note">This is a conceptual illustration, not a recorded rollout or a quantitative result.</p>
+    <p class="small-note">This is a schematic illustration, not a corrected-policy rollout or a quantitative result.</p>
   </section>
 
   <section id="publication">
-    <h2>Publication Status</h2>
-    <div class="release-grid">
-      <div><h3>Paper</h3><p>In preparation</p></div>
-      <div><h3>Code</h3><p>Planned release</p></div>
-    </div>
-    <p class="small-note">Technical details and comprehensive experimental results will be shared after the academic release.</p>
+    <h2>Publication &amp; Release</h2>
+    <p>This project is part of an ongoing research effort toward academic publication. Further technical details, experimental findings, and implementation materials will be shared upon official release.</p>
+    <p>Stay tuned for future updates.</p>
   </section>
 
   <!-- ============ 7. Team ============ -->
