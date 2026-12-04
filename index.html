@@ -3,19 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Behavioral Correction in Offline Reinforcement Learning</title>
-  <meta name="description" content="A research preview on correcting unwanted shortcuts while preserving learned task skills in offline reinforcement learning.">
-  <meta property="og:title" content="Behavioral Correction in Offline Reinforcement Learning">
-  <meta property="og:description" content="A research preview from the UNRL team at YAI.">
-  <meta property="og:image" content="static/images/route_overview.svg">
-
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Behavioral Unlearning in Reinforcement Learning · UNRL YAI</title>
+  <meta name="description" content="Correcting undesirable behaviors. Preserving learned capabilities. A research project from UNRL · YAI.">
+  <meta property="og:title" content="Behavioral Unlearning in Reinforcement Learning">
+  <meta property="og:description" content="Correcting undesirable behaviors. Preserving learned capabilities.">
+  <meta property="og:image" content="https://nlrl-yai.github.io/static/images/behavior_correction.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martel+Sans:wght@700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/main.css">
 </head>
 <body>
-
 <!-- Icons used by the team cards (defined once, referenced with <use href="#i-...">) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.780-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
@@ -25,144 +24,59 @@
   <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 1 9l11 7 9-5.73V17h2V9L12 2zm-6 11.2V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.8l-6 3.8-6-3.8z"/></symbol>
 </svg>
 
-<!-- ============ Section nav ============ -->
-<nav class="topnav" aria-label="Sections">
-  <div class="wrap topnav-in">
-    <a class="brand" href="#top">UNRL · YAI</a>
-    <div class="navlinks">
-      <a href="#abstract">Overview</a><a href="#setting">Motivation</a><a href="#method">Approach</a><a href="#results">Preview</a><a href="#release">Release</a><a href="#team">Team</a>
-    </div>
-  </div>
-</nav>
 
-<!-- ============ 1. Header ============ -->
 <header class="hero" id="top">
   <div class="wrap">
-    <h1>Behavioral Correction in Offline Reinforcement Learning</h1>
-    <p class="hero-subtitle">Correcting unwanted shortcuts while preserving learned task skills.</p>
-    <p class="authors">
-      <span>김성재</span><span>고나영</span><span>고현진</span><span>손재훈</span><span>이승주</span><span>황징아이</span>
-    </p>
-    <p class="affil">YAICON 9th, Fall 2026</p>
-    <div class="buttons">
-      <span class="btn disabled" title="Planned release">Code planned</span>
-      <span class="btn disabled" title="In preparation">Paper in preparation</span>
-    </div>
+    <p class="eyebrow">UNRL · YAI Research Project</p>
+    <h1>Behavioral Unlearning in Reinforcement Learning</h1>
+    <p class="tagline">Correcting undesirable behaviors. Preserving learned capabilities.</p>
+    <p class="affil">YAICON 9th · Fall 2026</p>
+    <figure class="hero-demo">
+      <img src="static/images/behavior_correction.svg" alt="Conceptual before and after maze illustration: the original route uses an unintended shortcut; the corrected route follows a legal path.">
+    </figure>
   </div>
 </header>
 
+<nav class="section-nav" aria-label="Page sections">
+  <div class="wrap">
+    <a href="#overview">Research Overview</a>
+    <a href="#motivation">Motivation</a>
+    <a href="#demo">Demo</a>
+    <a href="#publication">Publication Status</a>
+    <a href="#team">Team</a>
+  </div>
+</nav>
+
 <main class="wrap">
-
-  <!-- ============ 2. Teaser ============ -->
-  <figure class="teaser">
-    <img src="static/images/route_overview.svg" alt="Schematic maze routes showing a shortcut and the desired legal path.">
-    <figcaption>
-      Same task, two behaviors. <b>Left:</b> a policy follows an unwanted shortcut.
-      <b>Right:</b> the desired policy reaches the goal by the legal route.
-      <br><i><b>Can we correct the first behavior while retaining the task skill?</b></i>
-    </figcaption>
-  </figure>
-
-  <!-- ============ 3. Research overview ============ -->
-  <section id="abstract">
+  <section id="overview">
     <h2>Research Overview</h2>
-    <p>
-      Offline reinforcement learning learns from previously collected experience.
-      When that experience contains a tempting shortcut, a trained agent may favor it
-      over the intended route. We study whether an unwanted behavior can be corrected
-      after training while the agent retains its ability to complete the task.
-    </p>
-    <p>
-      Our current study uses limited feedback about the behavior of concern.
-      The goal is a targeted correction that changes the agent's route choice without
-      discarding useful task skills. We evaluate both unwanted behavior and legitimate
-      goal completion; avoiding the shortcut alone is not enough.
-    </p>
-    <div class="callout">
-      <div class="callout-head">Research in progress</div>
-      <p>This is a preview of an ongoing academic project. The detailed method, numerical results, and implementation will be released with the research paper.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><span class="num">Identify</span><span class="lbl">unwanted behavior</span></div>
-      <div class="stat"><span class="num">Correct</span><span class="lbl">the learned policy</span></div>
-      <div class="stat"><span class="num">Preserve</span><span class="lbl">task completion</span></div>
-      <div class="stat"><span class="num">Evaluate</span><span class="lbl">both outcomes</span></div>
-    </div>
+    <p class="lead">Can we correct undesirable behaviors in trained agents without sacrificing their learned capabilities?</p>
+    <p>We investigate behavioral unlearning in reinforcement learning as a step toward more reliable autonomous systems. Our focus is whether an agent can stop taking an unwanted shortcut and still complete its original task.</p>
   </section>
 
-  <!-- ============ 4. Motivation and case study ============ -->
-  <section id="setting">
-    <h2>Why This Matters</h2>
-    <p>
-      An agent can reach a goal for the wrong reason. In a controlled maze case study,
-      the training experience includes an unintended shortcut alongside ordinary
-      navigation. An agent may learn to use the shortcut even though a legal route
-      remains available.
-    </p>
-    <p>
-      Correcting this behavior is different from simply making the agent stop:
-      the agent should still reach the goal by the intended route. This makes
-      retained task performance a central part of the evaluation.
-    </p>
+  <section id="motivation">
+    <h2>Motivation</h2>
+    <p>Agents trained from recorded experience can learn a shortcut that works in the training environment but does not reflect the intended task. A useful correction must change that behavior while preserving the skills needed for legitimate goal completion.</p>
+    <p>We study this tension in a controlled maze setting where both the shortcut and a legal route are available.</p>
   </section>
 
-  <!-- ============ 5. Approach ============ -->
-  <section id="method">
-    <h2>Approach at a Glance</h2>
-    <div class="mblock">
-      <p>
-        We use a small set of flagged examples to guide a selective update of a
-        trained offline RL policy. The public overview below shows the workflow
-        without the unpublished learning objective or implementation details.
-      </p>
-      <figure class="pipeline-fig">
-        <img src="static/images/method_overview.svg" alt="High-level workflow: offline data, a trained policy, and flagged examples inform a selective policy update, followed by evaluation.">
-        <figcaption>Conceptual method overview. Technical details will accompany the paper.</figcaption>
-      </figure>
+  <section id="demo">
+    <h2>Demo</h2>
+    <p>The illustration above shows the behavior we study: before correction, the agent follows an unwanted shortcut; after correction, it follows the intended route to the same goal.</p>
+    <div class="demo-notes">
+      <div><h3>Before correction</h3><p>An attractive shortcut diverts the agent from the legal route.</p></div>
+      <div><h3>After correction</h3><p>The desired behavior reaches the goal through ordinary navigation.</p></div>
     </div>
-    <div class="method-detail">
-      <div class="mblock phase p1">
-        <h3>Feedback</h3>
-        <p>Start from examples of the behavior we want to correct.</p>
-      </div>
-      <div class="mblock phase p2">
-        <h3>Selective correction</h3>
-        <p>Update the trained policy while retaining useful navigation experience.</p>
-      </div>
-      <div class="mblock phase p3">
-        <h3>Behavioral check</h3>
-        <p>Check shortcut use and legal task completion together.</p>
-      </div>
-    </div>
+    <p class="small-note">This is a conceptual illustration, not a recorded rollout or a quantitative result.</p>
   </section>
 
-  <!-- ============ 6. Qualitative preview ============ -->
-  <section id="results">
-    <h2>Qualitative Preview</h2>
-    <p>
-      Preliminary maze experiments show that correction can reduce shortcut use
-      while the agent continues to reach the goal by the legal route. The full
-      paper will quantify this trade-off across matched runs and comparisons.
-    </p>
-    <figure>
-      <img src="static/images/results_overview.svg" alt="Qualitative comparison of legal goal completion and shortcut use for the original, corrected, and clean-reference policies. Bar heights are illustrative.">
-      <figcaption>Figure 1. Qualitative pattern from the maze study. Bar heights are illustrative, not measured values; exact results and uncertainty will appear in the paper.</figcaption>
-    </figure>
-    <div class="takeaways">
-      <div><h4>Behavior can change</h4><p>Corrected pilot policies take the legal route in the studied maze.</p></div>
-      <div><h4>Utility matters</h4><p>We assess goal completion as well as shortcut avoidance.</p></div>
-      <div><h4>Scope is being tested</h4><p>Broader comparisons and validation are part of the paper.</p></div>
-    </div>
-  </section>
-
-  <!-- ============ 7. Publication ============ -->
-  <section id="release">
-    <h2>Publication &amp; Release</h2>
+  <section id="publication">
+    <h2>Publication Status</h2>
     <div class="release-grid">
       <div><h3>Paper</h3><p>In preparation</p></div>
       <div><h3>Code</h3><p>Planned release</p></div>
     </div>
-    <p class="release-note">Technical details and comprehensive experimental results are withheld while the academic paper is in preparation.</p>
+    <p class="small-note">Technical details and comprehensive experimental results will be shared after the academic release.</p>
   </section>
 
   <!-- ============ 7. Team ============ -->
@@ -241,27 +155,6 @@
   </section>
 
 </main>
-
-<footer>
-  <div class="wrap">© UNRL team, YAI.</div>
-</footer>
-<script>
-  // Highlight the nav link of the section in view.
-  (function () {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var sections = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    function update() {
-      var y = window.scrollY + 90, current = null;
-      sections.forEach(function (sec) { if (sec.offsetTop <= y) current = sec.id; });
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = sections[sections.length - 1].id;
-      links.forEach(function (a) { a.classList.toggle('on', byId[current] === a); });
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  })();
-</script>
+<footer><div class="wrap">© UNRL team, YAI.</div></footer>
 </body>
 </html>
