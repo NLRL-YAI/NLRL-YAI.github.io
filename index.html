@@ -73,12 +73,11 @@
 
   <section id="demo">
     <h2>Demo</h2>
-    <p>The illustration above contrasts the shortcut behavior with the legal route we want the agent to retain.</p>
-    <div class="demo-notes">
-      <div><h3>Original policy</h3><p>An attractive shortcut diverts the agent from the legal route.</p></div>
-      <div><h3>Desired behavior</h3><p>The agent reaches the goal through ordinary navigation.</p></div>
-    </div>
-    <p class="small-note">This is a schematic illustration, not a corrected-policy rollout or a quantitative result.</p>
+    <p>From the same start in the same maze, one agent exploits a buggy wall while a reference agent follows the ordinary route.</p>
+    <figure class="demo-illustration">
+      <img src="static/images/bug_vs_clean.gif" alt="Animated side-by-side maze example: an agent trained with bug data exploits a wall, while a reference agent trained without bug data follows the ordinary route." loading="lazy">
+      <figcaption>Original project illustration. The reference on the right was trained without bug data; it is not a corrected-policy result.</figcaption>
+    </figure>
   </section>
 
   <section id="publication">
@@ -106,12 +105,13 @@
       </div>
       <!-- ===== 고나영 ===== -->
       <div class="member">
-        <div class="avatar" aria-hidden="true">나영</div>
+        <img class="avatar avatar-photo" src="static/images/nayeong-avatar.png" alt="Illustrated avatar of Louise Nayeong Koh" loading="lazy">
         <div class="name">고나영</div>
-
+        <div class="name-en">Louise Nayeong Koh</div>
         <div class="role">Yonsei University</div>
         <div class="links">
           <a href="https://github.com/gogooma125732" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a href="https://www.linkedin.com/in/nayeong-koh-34b200327/" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
           <a href="mailto:louisenyk@yonsei.ac.kr" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
         </div>
       </div>

@@ -31,10 +31,13 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .section-nav .wrap::-webkit-scrollbar { display: none; }
 .section-nav a { flex: 0 0 auto; padding: 11px 2px; color: var(--muted); text-decoration: none; font-size: .88rem; }
 .section-nav a:hover, .section-nav a:focus-visible { color: var(--text); }
-main.wrap { max-width: 840px; }
+main.wrap { max-width: 840px; text-align: center; }
 section { padding: 55px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 52px; }
 section h2 { margin: 0 0 18px; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.25; text-align: center; }
 section > p { max-width: 720px; margin: 0 auto 14px; color: var(--muted); }
+.demo-illustration { width: min(100%, 800px); margin: 24px auto 0; }
+.demo-illustration img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.demo-illustration figcaption { max-width: 720px; margin: 12px auto 0; color: #a8a8ac; font-size: .88rem; }
 section > p.lead { color: var(--text); font-size: 1.13rem; text-align: center; }
 .demo-notes, .release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 25px 0; }
 .demo-notes > div, .release-grid > div { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 18px 20px; }
@@ -48,6 +51,7 @@ section > p.small-note { color: #a8a8ac; font-size: .88rem; text-align: center; 
 .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
 .member { border: 1px solid var(--line); border-radius: 12px; padding: 20px 14px 16px; text-align: center; background: var(--surface); display: flex; flex-direction: column; align-items: center; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; background: #19352b; color: #65c39e; font-weight: 700; font-size: 1.3rem; }
+.avatar-photo { display: block; object-fit: cover; object-position: center 25%; }
 .name { font-weight: 700; font-size: 1.05rem; }
 .name-en { color: var(--muted); font-size: .9rem; }
 .role { color: var(--muted); font-size: .85rem; margin-top: 2px; }
