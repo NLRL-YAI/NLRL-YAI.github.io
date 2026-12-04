@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" role="img" aria-labelledby="title desc">
   <title id="title">Schematic maze route comparison</title>
   <desc id="desc">The left panel shows an original policy traveling from the start to a shortcut and then jumping to the goal. The right panel shows the desired behavior traveling through the legal maze corridor to the goal. The paths are schematic, not individual recorded trajectories.</desc>
   <style>
@@ -8,7 +8,7 @@
     .wall { fill: #3d4652; }
     .route { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
   </style>
-  <rect x="1" y="1" width="918" height="408" rx="18" fill="#fff" stroke="#dce2e9"/>
+  <rect x="1" y="1" width="918" height="368" rx="18" fill="#fff" stroke="#dce2e9"/>
   <text class="heading" x="235" y="45" text-anchor="middle">Original policy</text>
   <text class="heading" x="685" y="45" text-anchor="middle">Desired behavior</text>
   <text class="body" x="235" y="69" text-anchor="middle">Shortcut behavior</text>
@@ -50,5 +50,4 @@
     <text class="body" x="45" y="227">start</text>
     <text class="body" x="337" y="93">goal</text>
   </g>
-  <text class="body" x="460" y="386" text-anchor="middle">Illustration of the observed behavior · Not an evaluation trace</text>
 </svg>
