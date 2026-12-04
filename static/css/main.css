@@ -36,7 +36,7 @@ section { padding: 55px 0; border-bottom: 1px solid var(--line); scroll-margin-t
 section h2 { margin: 0 0 18px; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.25; text-align: center; }
 section > p { max-width: 720px; margin: 0 auto 14px; color: var(--muted); text-align: center; }
 section > p.motivation-callout { margin-top: 22px; color: var(--text); line-height: 2; }
-.motivation-highlight { background: #b7e5cf; color: #10271c; border-radius: 3px; padding: .12em .3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.motivation-highlight { background: linear-gradient(to bottom, transparent 72%, rgba(45, 167, 122, .28) 72%); color: #e6f1eb; padding: 0 .02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .demo-illustration { width: min(100%, 800px); margin: 24px auto 0; }
 .demo-illustration img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .demo-illustration figcaption { max-width: 720px; margin: 12px auto 0; color: #a8a8ac; font-size: .88rem; }
