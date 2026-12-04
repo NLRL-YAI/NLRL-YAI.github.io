@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cost-Guided Behavioral Unlearning in Offline RL</title>
-  <meta name="description" content="A project overview of behavioral unlearning in offline reinforcement learning.">
-  <meta property="og:title" content="Cost-Guided Behavioral Unlearning in Offline RL">
-  <meta property="og:description" content="A maze case study of behavioral unlearning in offline reinforcement learning.">
-  <meta property="og:image" content="static/images/rollout_comparison.png">
+  <title>Behavioral Correction in Offline Reinforcement Learning</title>
+  <meta name="description" content="A research preview on correcting unwanted shortcuts while preserving learned task skills in offline reinforcement learning.">
+  <meta property="og:title" content="Behavioral Correction in Offline Reinforcement Learning">
+  <meta property="og:description" content="A research preview from the UNRL team at YAI.">
+  <meta property="og:image" content="static/images/route_overview.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martel+Sans:wght@700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
   <link rel="stylesheet" href="static/css/main.css">
 </head>
 <body>
@@ -30,9 +28,9 @@
 <!-- ============ Section nav ============ -->
 <nav class="topnav" aria-label="Sections">
   <div class="wrap topnav-in">
-    <a class="brand" href="#top">Cost-Guided Unlearning</a>
+    <a class="brand" href="#top">UNRL · YAI</a>
     <div class="navlinks">
-      <a href="#abstract">Abstract</a><a href="#setting">Setting</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a>
+      <a href="#abstract">Overview</a><a href="#setting">Motivation</a><a href="#method">Approach</a><a href="#results">Preview</a><a href="#release">Release</a><a href="#team">Team</a>
     </div>
   </div>
 </nav>
@@ -40,14 +38,15 @@
 <!-- ============ 1. Header ============ -->
 <header class="hero" id="top">
   <div class="wrap">
-    <h1>Cost-Guided Behavioral Unlearning in Offline RL</h1>
+    <h1>Behavioral Correction in Offline Reinforcement Learning</h1>
+    <p class="hero-subtitle">Correcting unwanted shortcuts while preserving learned task skills.</p>
     <p class="authors">
       <span>김성재</span><span>고나영</span><span>고현진</span><span>손재훈</span><span>이승주</span><span>황징아이</span>
     </p>
     <p class="affil">YAICON 9th, Fall 2026</p>
     <div class="buttons">
-      <span class="btn disabled" title="Coming soon">Code (soon)</span>
-      <span class="btn disabled" title="Coming soon">Paper (soon)</span>
+      <span class="btn disabled" title="Planned release">Code planned</span>
+      <span class="btn disabled" title="In preparation">Paper in preparation</span>
     </div>
   </div>
 </header>
@@ -64,143 +63,106 @@
     </figcaption>
   </figure>
 
-  <!-- ============ 3. TL;DR / Abstract ============ -->
+  <!-- ============ 3. Research overview ============ -->
   <section id="abstract">
-    <h2>Abstract</h2>
+    <h2>Research Overview</h2>
     <p>
-      Suppose a driving policy was trained offline on logged data, and pre-deployment testing reveals
-      that it has learned an unwanted behavior: <b>an exploit, a shortcut, or an unsafe habit</b> present in the
-      data. Retraining from scratch requires knowing <em>every</em> offending sample, but in practice
-      someone has spotted <i>only a handful</i> of examples. We study <b>behavioral unlearning in offline
-      RL</b>: given the original dataset, the trained policy, and a few labeled transitions of the bad
-      behavior, remove that behavior while keeping the policy's ability to solve the task.
+      Offline reinforcement learning learns from previously collected experience.
+      When that experience contains a tempting shortcut, a trained agent may favor it
+      over the intended route. We study whether an unwanted behavior can be corrected
+      after training while the agent retains its ability to complete the task.
     </p>
     <p>
-      We use a <b>cost-guided signal</b> built from flagged examples to identify experience associated
-      with the unwanted behavior. A targeted update then steers the policy toward legal task completion.
+      Our current study uses limited feedback about the behavior of concern.
+      The goal is a targeted correction that changes the agent's route choice without
+      discarding useful task skills. We evaluate both unwanted behavior and legitimate
+      goal completion; avoiding the shortcut alone is not enough.
     </p>
-
     <div class="callout">
-      <div class="callout-head">Sparse feedback</div>
-      <p>
-        In our maze study, flagged examples guide the correction even though most of the offline data
-        is not labeled. The paper will report the full evaluation and exact measurements.
-      </p>
+      <div class="callout-head">Research in progress</div>
+      <p>This is a preview of an ongoing academic project. The detailed method, numerical results, and implementation will be released with the research paper.</p>
     </div>
-
     <div class="stats">
-      <div class="stat"><span class="num">Few</span><span class="lbl">flagged examples</span></div>
-      <div class="stat"><span class="num">Less</span><span class="lbl">shortcut use</span></div>
-      <div class="stat"><span class="num">Kept</span><span class="lbl">task ability</span></div>
-      <div class="stat"><span class="num">Targeted</span><span class="lbl">policy update</span></div>
+      <div class="stat"><span class="num">Identify</span><span class="lbl">unwanted behavior</span></div>
+      <div class="stat"><span class="num">Correct</span><span class="lbl">the learned policy</span></div>
+      <div class="stat"><span class="num">Preserve</span><span class="lbl">task completion</span></div>
+      <div class="stat"><span class="num">Evaluate</span><span class="lbl">both outcomes</span></div>
     </div>
   </section>
 
-  <!-- ============ 4. Problem setting ============ -->
+  <!-- ============ 4. Motivation and case study ============ -->
   <section id="setting">
-    <h2>Problem Setting</h2>
-
-    <h3>Bug Maze</h3>
+    <h2>Why This Matters</h2>
     <p>
-      We start from OGBench AntMaze and add an artificial wall shortcut. The offline dataset includes
-      both ordinary navigation and trajectories that use the shortcut. A policy trained on this data
-      can favor the shortcut, while a policy trained without that experience takes the legal route.
+      An agent can reach a goal for the wrong reason. In a controlled maze case study,
+      the training experience includes an unintended shortcut alongside ordinary
+      navigation. An agent may learn to use the shortcut even though a legal route
+      remains available.
     </p>
-
-    <h3>The unlearning task</h3>
-    <ul class="tight">
-      <li><b>Given:</b> the full unlabeled dataset, the trained (exploiting) policy and its critic, and
-        <b>k</b> transitions labeled as the bug, drawn at random.</li>
-      <li><b>Goal:</b> a policy that (1) never uses the warp, even though the portal stays open at test time,
-        and (2) still reaches the goal by the legal route.</li>
-      <li><b>Reference:</b> a policy retrained from scratch without any exploit data, which requires knowing every exploit transition.</li>
-    </ul>
-
-    <h3>How this differs from data unlearning</h3>
-    <div class="table-scroll">
-      <table class="cmp">
-        <thead>
-          <tr><th></th><th>Data unlearning</th><th>TrajDeleter</th><th>Ours</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Setting</td><td>Supervised</td><td>Offline RL</td><td>Offline RL</td></tr>
-          <tr><td>What to forget</td><td>Specific training samples</td><td>Specific trajectories</td><td>A specific <em>behavior</em></td></tr>
-          <tr><td>Forget set</td><td>Known subset of data</td><td>Known subset of data</td><td>Not known; only a few examples</td></tr>
-          <tr><td>Task performance on the forgotten part</td><td>Drops</td><td>Drops</td><td>Kept, by solving the task the legal way</td></tr>
-          <tr><td>Target</td><td>A model that never saw the data</td><td>An agent that never saw the trajectories</td><td>An agent that never takes the behavior</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Two things make the RL case hard:</p>
-    <ol class="tight">
-      <li>The bad behavior's value has already spread through bootstrapping into the states that
-        <em>lead to</em> it, so removing the labeled transitions alone does not remove the incentive to
-        approach the wall.</li>
-      <li>An exploit usually sits inside an otherwise useful trajectory, so deleting whole trajectories
-        throws away good data.</li>
-    </ol>
+    <p>
+      Correcting this behavior is different from simply making the agent stop:
+      the agent should still reach the goal by the intended route. This makes
+      retained task performance a central part of the evaluation.
+    </p>
   </section>
 
-  <!-- ============ 5. Method ============ -->
+  <!-- ============ 5. Approach ============ -->
   <section id="method">
-    <h2>Method</h2>
+    <h2>Approach at a Glance</h2>
     <div class="mblock">
-      <h3>Overview</h3>
+      <p>
+        We use a small set of flagged examples to guide a selective update of a
+        trained offline RL policy. The public overview below shows the workflow
+        without the unpublished learning objective or implementation details.
+      </p>
       <figure class="pipeline-fig">
-        <img src="static/images/method_overview.svg" alt="Method overview: flagged examples guide a cost signal, selective transition handling, and a policy update.">
+        <img src="static/images/method_overview.svg" alt="High-level workflow: offline data, a trained policy, and flagged examples inform a selective policy update, followed by evaluation.">
+        <figcaption>Conceptual method overview. Technical details will accompany the paper.</figcaption>
       </figure>
     </div>
-
     <div class="method-detail">
       <div class="mblock phase p1">
-        <h3>Phase 1 : Cost signal</h3>
-        <p>Use the flagged examples to learn which parts of the offline experience are related to the unwanted behavior.</p>
+        <h3>Feedback</h3>
+        <p>Start from examples of the behavior we want to correct.</p>
       </div>
       <div class="mblock phase p2">
-        <h3>Phase 2 : Selective treatment</h3>
-        <p>Change how risky transitions influence learning while keeping useful navigation experience.</p>
+        <h3>Selective correction</h3>
+        <p>Update the trained policy while retaining useful navigation experience.</p>
       </div>
       <div class="mblock phase p3">
-        <h3>Phase 3 : Fine-tune</h3>
-        <p>Update the policy and evaluate both shortcut avoidance and legal goal completion.</p>
+        <h3>Behavioral check</h3>
+        <p>Check shortcut use and legal task completion together.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 6. Results ============ -->
+  <!-- ============ 6. Qualitative preview ============ -->
   <section id="results">
-    <h2>Results</h2>
+    <h2>Qualitative Preview</h2>
     <p>
-      <b>Legal success</b> = reached the goal without warping; <b>Warp use</b> = share of episodes that teleport.
+      Preliminary maze experiments show that correction can reduce shortcut use
+      while the agent continues to reach the goal by the legal route. The full
+      paper will quantify this trade-off across matched runs and comparisons.
     </p>
-
-    <div class="table-scroll">
-      <table class="res">
-        <thead><tr><th>Condition</th><th>Legal navigation</th><th>Shortcut use</th></tr></thead>
-        <tbody>
-          <tr><td>Very few flagged examples</td><td>Limited</td><td>Can remain</td></tr>
-          <tr class="hl"><td>Additional flagged examples</td><td>Improves</td><td>Reduced</td></tr>
-          <tr class="ref"><td>Clean retraining reference</td><td>Strong</td><td>Avoided</td></tr>
-          <tr class="ref"><td>Original policy</td><td>Limited</td><td>Favored</td></tr>
-        </tbody>
-      </table>
-    </div>
-
     <figure>
-      <img src="static/images/results_overview.svg" alt="Qualitative chart of legal navigation and shortcut use across the compared conditions.">
-      <figcaption>Figure 1. Qualitative comparison of legal navigation and shortcut use. Exact measurements will accompany the paper.</figcaption>
+      <img src="static/images/results_overview.svg" alt="Qualitative comparison of legal goal completion and shortcut use for the original, corrected, and clean-reference policies. Bar heights are illustrative.">
+      <figcaption>Figure 1. Qualitative pattern from the maze study. Bar heights are illustrative, not measured values; exact results and uncertainty will appear in the paper.</figcaption>
     </figure>
-
-    <figure>
-      <img src="static/images/rollout_comparison.png" alt="Recorded maze trajectories: the original policy uses the shortcut, while the clean retraining reference takes the legal route.">
-      <figcaption>Figure 2. Selected recorded rollouts of the original policy and the clean retraining reference. The latter illustrates the legal behavior the unlearning method seeks to preserve.</figcaption>
-    </figure>
-
     <div class="takeaways">
-      <div><h4>Behavior changes</h4><p>With sufficient flagged examples, the updated policy avoids the shortcut in this maze study.</p></div>
-      <div><h4>Task skill remains</h4><p>The updated policy can still reach the goal by the legal route.</p></div>
-      <div><h4>Details to follow</h4><p>The paper will include exact results, evaluation protocol, and limitations.</p></div>
+      <div><h4>Behavior can change</h4><p>Corrected pilot policies take the legal route in the studied maze.</p></div>
+      <div><h4>Utility matters</h4><p>We assess goal completion as well as shortcut avoidance.</p></div>
+      <div><h4>Scope is being tested</h4><p>Broader comparisons and validation are part of the paper.</p></div>
     </div>
+  </section>
+
+  <!-- ============ 7. Publication ============ -->
+  <section id="release">
+    <h2>Publication &amp; Release</h2>
+    <div class="release-grid">
+      <div><h3>Paper</h3><p>In preparation</p></div>
+      <div><h3>Code</h3><p>Planned release</p></div>
+    </div>
+    <p class="release-note">Technical details and comprehensive experimental results are withheld while the academic paper is in preparation.</p>
   </section>
 
   <!-- ============ 7. Team ============ -->

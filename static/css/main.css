@@ -76,6 +76,7 @@ section, .hero { scroll-margin-top: 56px; }
   line-height: 1.2; margin: 0 0 20px; letter-spacing: -.01em;
 }
 .authors { margin: 0 0 4px; font-size: 1.08rem; }
+.hero-subtitle { margin: -6px 0 18px; color: var(--muted); font-size: 1.04rem; }
 .authors span { display: inline-block; margin: 0 .6em; }
 .affil { margin: 0 0 22px; color: var(--muted); }
 .buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -174,6 +175,11 @@ table.res tr.ref td { color: var(--muted); }
 /* ---------- team ---------- */
 .team-intro { text-align: center; color: var(--muted); }
 .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.release-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; }
+.release-grid > div { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; text-align: center; }
+.release-grid h3 { margin: 0 0 4px; }
+.release-grid p, .release-note { color: var(--muted); margin: 0; }
+.release-note { text-align: center; }
 .member {
   border: 1px solid var(--line); border-radius: 12px; padding: 20px 14px 16px;
   text-align: center; display: flex; flex-direction: column; align-items: center;
@@ -200,6 +206,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 760px) {
+  .release-grid { grid-template-columns: 1fr; }
   body { font-size: 16px; }
   .hero { padding-top: 40px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
